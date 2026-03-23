@@ -1,0 +1,11 @@
+#!/bin/sh
+echo "Verificando formato con Spotless..."
+./gradlew spotlessCheck --quiet
+
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "ERROR: Hay archivos sin formatear."
+  echo "Ejecuta: ./gradlew spotlessApply"
+  echo ""
+  exit 1
+fi
